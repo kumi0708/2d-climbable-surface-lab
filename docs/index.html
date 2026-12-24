@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>テガカリ — その壁は、登れる</title>
+<meta name="description" content="つた、ペイント、削れたホールド、山羊、光、視線。登れる壁を見分ける6つの手がかりを、1つずつ消しながら登るドット絵アクションとラボ。">
+<meta property="og:title" content="テガカリ — その壁は、登れる">
+<meta property="og:description" content="登れる壁を見分ける6つの手がかりを、1つずつ消しながら登るドット絵アクションとラボ">
+<meta property="og:image" content="https://kumi0708.github.io/2d-climbable-surface-lab/images/hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%233a5686' d='M0 0h16v16H0z'/><path fill='%23ffdd30' d='M2 2h8v5H2zM7 9h8v5H7z'/><path fill='%23131a36' d='M3 3h6v2H3zM8 10h6v2H8z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#/" data-ja="テガカリ" data-en="HANDHOLD"></a>
+  <nav><a href="#/" data-nav="play" data-ja="遊ぶ" data-en="Play"></a><a href="#/lab" data-nav="lab" data-ja="ラボ" data-en="Lab"></a></nav>
+  <div class="right"><button id="sound" class="plain"></button><button id="lang" class="plain"></button><a class="plain gh" href="https://github.com/kumi0708/2d-climbable-surface-lab">GitHub</a></div>
+</header>
+<main id="play">
+  <canvas id="screen" tabindex="0" role="img" data-ja-label="ゲーム画面" data-en-label="Game screen"></canvas>
+  <div id="title">
+    <h1><canvas id="logo" aria-hidden="true"></canvas><span class="sr" data-ja="テガカリ" data-en="HANDHOLD"></span></h1>
+    <p class="tag" data-ja="その壁は、登れる。" data-en="That wall wants to be climbed."></p>
+    <p class="lead" data-ja="登れる壁には、かならず手がかりがある。見つけて、つかんで、頂上の鐘まで。" data-en="Every wall you can climb gives itself away. Spot it, grab it, and reach the bell at the top."></p>
+    <button id="start" class="go" data-ja="登りはじめる" data-en="Start climbing"></button>
+    <div id="stages"></div>
+    <p class="keys"><b>← →</b> <span data-ja="歩く" data-en="walk"></span>　<b>↑</b> <span data-ja="登る" data-en="climb"></span>　<b data-ja="スペース" data-en="Space"></b> <span data-ja="ジャンプ" data-en="jump"></span></p>
+  </div>
+  <div id="hud" hidden>
+    <div class="stat"><b id="h-stage"></b><span id="h-time"></span><span id="h-flower"></span><span id="h-slip"></span></div>
+    <div class="acts"><button id="b-view"></button><button id="b-retry" data-ja="最初から" data-en="Restart"></button><button id="b-pause" data-ja="止める" data-en="Pause"></button></div>
+    <p id="sign" role="status"></p>
+    <div id="cues"></div>
+    <div id="pad"><div><button data-key="left" data-ja-label="左" data-en-label="Left">◀</button><button data-key="right" data-ja-label="右" data-en-label="Right">▶</button></div><div><button data-key="down" data-ja-label="下りる" data-en-label="Down">▼</button><button data-key="up" data-ja-label="登る" data-en-label="Climb">▲</button><button data-key="jump" class="jump" data-ja="跳ぶ" data-en="Jump"></button></div></div>
+  </div>
+  <div id="card" role="dialog" hidden></div>
+</main>
+<main id="lab" hidden></main>
+<script type="module" src="js/app.mjs"></script>
+</body>
+</html>
