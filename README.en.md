@@ -142,7 +142,7 @@ Code: [`rock.mjs`](docs/js/rock.mjs) (`bakeLight`, `shaftLit`, `lampLit`)
 The goat hops between stops about 30 px apart on a polyline that follows the route. One number drives it: `gap`, how far ahead of the player it is along that path.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Measure gap"] --> B{"Player over 64 px<br>from the path?"}
   B -- yes --> N["Do nothing"]
   B -- no --> C{"gap &lt; lead"}
